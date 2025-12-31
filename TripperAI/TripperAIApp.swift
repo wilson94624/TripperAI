@@ -7,12 +7,14 @@
 
 import SwiftUI
 import SwiftData
+import TipKit
 
 @main
 struct TripperAIApp: App {
+    // 這裡宣告我們要使用的資料庫模型是 TripPlan
     var sharedModelContainer: ModelContainer = {
         let schema = Schema([
-            Item.self,
+            TripPlan.self,
         ])
         let modelConfiguration = ModelConfiguration(schema: schema, isStoredInMemoryOnly: false)
 
@@ -22,6 +24,14 @@ struct TripperAIApp: App {
             fatalError("Could not create ModelContainer: \(error)")
         }
     }()
+
+    init() {
+        // 設定 TipKit
+        try? Tips.configure([
+            .displayFrequency(.immediate),
+            .datastoreLocation(.applicationDefault)
+        ])
+    }
 
     var body: some Scene {
         WindowGroup {
